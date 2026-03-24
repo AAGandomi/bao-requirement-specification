@@ -1,0 +1,25 @@
+"$schema" = "https://ubcode.useblocks.com/ubproject.schema.json"
+
+[needs]
+id_required = true
+build_json = true
+schema_debug_active = true
+types = [
+   {directive="module-requirement", title="Module Requirement", prefix="REQ_MOD_", color="#BFD8D2", style="node"},
+   {directive="module-arch", title="Module", prefix="SWM_", color="#BFD8D2", style="node"},
+]
+needs_links = {  "satisfies" = { "description" = "Links to requirement satisfied by the architectural element", "incoming"= "is satisfied by", "outgoing"= "satisfies", "allow_dead_links"=true }}
+
+[[needs.extra_options]]
+name = "impl"
+description = "Automotive Safety Integrity Level"
+
+[[needs.extra_options]]
+name = "doxygen"
+description = "Automotive Safety Integrity Level"
+schema.type = "string"
+
+
+[[needs.extra_options]]
+name = "statics"
+description = "Automotive Safety Integrity Level"

@@ -1,0 +1,30 @@
+@startuml Static Architectural core/console
+
+component "core/console" as module_core_console <<module>>
+artifact "core/console.h" as header_core_console <<C header>>
+
+
+interface "console_init()" as console_init
+interface "console_printk()" as console_printk
+note top
+Uses of INFO(...), WARNING(...) and ERROR(...) are included.
+end note
+
+
+module_core_console --- console_init
+module_core_console --- console_printk
+
+header_core_console -[dashed]->  console_init :  <<declares>>
+header_core_console -[dashed]-> console_printk :  <<declares>>
+
+component "core/init" as module_core_init <<module>>
+component "core/mpu/mem" as module_core_mpu_mem <<module>>
+component "core/hypercall" as module_core_hypercall <<module>>
+
+
+module_core_init -[dashed]-> console_init : <<uses>>
+module_core_init -[dashed]-> console_printk : <<uses>>
+module_core_mpu_mem -[dashed]-> console_printk : <<uses>>
+module_core_hypercall -[dashed]-> console_printk : <<uses>>
+
+@enduml

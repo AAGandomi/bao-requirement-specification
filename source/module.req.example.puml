@@ -1,0 +1,32 @@
+
+@startuml Item linking in the example
+
+object "**module**\ncore/console" as MOD {
+    id       = core/console
+    impl     = src/core/console.c
+    status   = Draft
+}
+
+object "**module-requirement**" as REQ {
+    id       = REQ_MOD_CORE_CONSOLE_01
+    status   = Rejected
+}
+
+object "**rationale**" as RAT {
+    id       = RATIONALE_01
+    kind     = rejection
+}
+
+object "**formal-review**" as FR {
+    id       = FORMAL_REVIEW_2026_03_24
+}
+
+object "**module-behaviour**" as BEH {
+    involves = core/console
+}
+
+MOD -right-> REQ : satisfies
+REQ -right-> RAT : rationale
+RAT -right-> FR  : from
+BEH -up->    MOD : involves
+@enduml

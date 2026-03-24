@@ -1,0 +1,22 @@
+
+@startuml Requirement Status Lifecycle
+
+[*] --> Draft : requirement first committed
+
+Draft --> Draft : merged to main\n(informal review passed)
+Draft --> Ready : reviewer promotes\nbefore PR merge
+
+Ready --> Agreed   : formal review passed
+Ready --> Rejected : formal review failed
+
+Rejected --> Draft     : revised per\nRejection Rationale
+Rejected --> Discarded : permanently\ndiscarded
+
+
+Draft     : Suitable for merge.\nNot formally accepted.
+Ready     : Pending formal review.
+Agreed    : Accepted. Ready for\nimplementation.
+Rejected  : Accompanied by a\nRejection Rationale.
+Discarded : ID reserved.\nNot part of active spec.
+
+@enduml

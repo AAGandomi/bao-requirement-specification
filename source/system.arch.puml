@@ -1,0 +1,18 @@
+@startuml Example of system-level static architectural model
+
+
+top to bottom direction 
+
+rectangle "ASIL-B Virtual Machine" as ASILB_VM
+rectangle "QM Virtual Machine" as QM_VM
+
+rectangle "Bao Hypervisor" as BAO
+
+ASILB_VM <--> BAO
+QM_VM <--> BAO
+
+rectangle "HW Platform" as HW
+
+HW <--> BAO
+
+@enduml
